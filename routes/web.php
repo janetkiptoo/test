@@ -1,19 +1,26 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\WebController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\StudentController;
 
+Route::get('/', function () {
+    return view('web.home');
+});
+Route::get('/home', [App\Http\Controllers\WebController::class, 'home'])->name('web.home');
+Route::get('/about', [App\Http\Controllers\WebController::class, 'about'])->name('web.about');
+Route::get('/services', [App\Http\Controllers\WebController::class, 'services'])->name('web.services');
+Route::get('/contact', [App\Http\Controllers\WebController::class, 'contact'])->name('web.contact');
+Route::get('/create', [App\Http\Controllers\StudentController::class, 'create'])->name('students.create');
+Route::post('/students', [App\Http\Controllers\StudentController::class, 'store'])->name('students.store');
 
-Route::get('/', [WebController::class, 'home'])->name('web.home');
-Route::get('/about', [WebController::class, 'about'])->name('web.about');
-Route::get('/services', [WebController::class, 'services'])->name('web.services');
-Route::get('/contact', [WebController::class, 'contact'])->name('web.contact');
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
-// Authentication Routes
-Route::get('/login', [AuthController::class, 'login'])->name('auth.login');
-Route::get('/signup', [AuthController::class, 'signup'])->name('auth.signup');
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
-Route::get('/students/create', [StudentController::class, 'create'])->name('student.create');
-Route::post('/students', [StudentController::class, 'store'])->name('student.store');
+require __DIR__.'/auth.php';

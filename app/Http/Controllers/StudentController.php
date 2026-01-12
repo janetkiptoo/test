@@ -18,7 +18,7 @@ class StudentController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:students,email',
-            'course' => 'required|string|max:255',
+            
           
         ]);
 
@@ -26,7 +26,7 @@ class StudentController extends Controller
         Student::create($request->only(['name','email', 'course']));
 
         // Redirect back with success
-        return redirect('/students/create')->with('success', 'Student registered successfully.');
+        return redirect('home')->with('success', 'Student registered successfully.');
     }
 }
 

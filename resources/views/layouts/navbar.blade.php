@@ -5,18 +5,18 @@
 
         <div >
             <ul class=" text-black flex font-bold items-center gap-9">
-                <li><a href="{{ route('web.home') }}" class=" hover:text-blue-200">HOME</a></li>
-                <li><a href="{{ route('web.about') }}" class=" hover:text-blue-200">ABOUT</a></li>
-                <li><a href="{{ route('web.services') }}" class=" hover:text-blue-200">SERVICES</a></li>
-                <li><a href="{{ route('web.contact') }}" class=" hover:text-blue-200">CONTACT</a></li>
+                <li><a href="/home" class=" hover:text-blue-200">HOME</a></li>
+                <li><a href="/about" class=" hover:text-blue-200">ABOUT</a></li>
+                <li><a href="/services" class=" hover:text-blue-200">SERVICES</a></li>
+                <li><a href="/contact" class=" hover:text-blue-200">CONTACT</a></li>
                 </ul>
                 </div>
 
               <div class="flex gap-6  ">
-                <a href="{{ route('auth.login') }}">
+                <a href="/login">
                  <button class="bg-blue-500 hover:bg-blue-700 text-white  px-4 rounded">login</button>
                 </a>
-                <a href="{{ route('auth.signup') }}">
+                <a href="/register">
                 <button class="bg-blue-500 hover:bg-blue-700 text-white px-4 rounded">sign up</button>
                 </a>
                 </div>
